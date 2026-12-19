@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
   <title>ระบบฝึกทำข้อสอบจำลองจับเวลา นักวิชาการสรรพากรปฏิบัติการ (ภาค ข. 2569)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -75,6 +76,117 @@
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
+    }
+
+    /* Visual system: calm study surfaces, clear exam controls, readable Thai type. */
+    :root {
+      --ink: #102a43;
+      --ink-soft: #27445d;
+      --accent: #c69b49;
+      --paper: #f3f6f9;
+      --line: #dce5ec;
+      --shadow: 0 8px 30px rgba(16, 42, 67, .055);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.65; }
+    h1, h2, h3, h4 { font-family: 'Prompt', 'Bai Jamjuree', sans-serif; letter-spacing: -.025em; line-height: 1.42; }
+    p { line-height: 1.72; }
+    body .text-xs { font-size: .875rem; line-height: 1.55; }
+    body .text-sm { font-size: .9375rem; line-height: 1.6; }
+    body .text-base { font-size: 1rem; }
+    body .text-lg { font-size: 1.2rem; }
+    button, input, select { font: inherit; }
+    button, a, label { -webkit-tap-highlight-color: transparent; }
+    button:not(:disabled), select, input[type="radio"], input[type="checkbox"] { cursor: pointer; }
+    :where(button, a, input, select):focus-visible {
+      outline: 3px solid #d8a94a;
+      outline-offset: 3px;
+    }
+    input[type="radio"], input[type="checkbox"] { min-width: 20px; min-height: 20px; }
+    button:disabled { cursor: not-allowed; }
+
+    #sidebar { background: var(--ink); border-right: 0; box-shadow: 12px 0 32px rgba(16, 42, 67, .08); }
+    #sidebarBrand > div:first-child { border-radius: 14px; background: rgba(198, 155, 73, .17); }
+    #sidebar nav { padding: 18px 12px; }
+    #sidebar .nav-btn { min-height: 48px; border-radius: 12px; font-size: .9375rem; }
+    #sidebar .nav-btn:hover { background: rgba(255, 255, 255, .1); }
+    #sidebar .nav-btn.bg-navy-600, #sidebar .nav-btn.bg-navy-800 { background: rgba(198, 155, 73, .17); color: #fff; }
+    #sidebar .nav-btn.bg-navy-600::before, #sidebar .nav-btn.bg-navy-800::before {
+      content: ''; width: 3px; height: 24px; border-radius: 3px; background: var(--accent); position: absolute; left: 0;
+    }
+    #sidebar .nav-btn { position: relative; }
+    #sidebar .sidebar-label.text-xs, #sidebar .text-xs { font-size: .8125rem; }
+    #sidebar .bg-navy-800\/70 { background: rgba(4, 18, 32, .24); }
+
+    header.sticky { min-height: 72px; height: auto; padding-top: 10px; padding-bottom: 10px; background: rgba(255, 255, 255, .96); border-color: var(--line); }
+    #topBarTitle { color: var(--ink); }
+    #topBarSubtitle { color: #5f7182; }
+    main { padding-top: 28px; padding-bottom: 60px; }
+    main section > .bg-white, #knowledgeContentContainer .bg-white, #examWorkspace .bg-white {
+      border-color: var(--line); box-shadow: var(--shadow);
+    }
+    main section > .bg-white, #knowledgeContentContainer .bg-white { border-radius: 20px; }
+    #viewSetup, #viewKnowledge, #viewResults, #viewHistory { gap: 24px; }
+
+    #viewSetup > div:first-child, #viewKnowledge > div:first-child {
+      background: linear-gradient(112deg, #102a43 0%, #1a3e58 66%, #25566a 100%);
+      border: 0; border-radius: 24px; padding: clamp(24px, 4vw, 44px); box-shadow: 0 18px 36px rgba(16, 42, 67, .16);
+      isolation: isolate;
+    }
+    #viewSetup > div:first-child::before, #viewKnowledge > div:first-child::before {
+      content: '2569'; position: absolute; right: 12px; bottom: -66px; font: 700 clamp(100px, 15vw, 210px)/1 'Prompt', sans-serif;
+      color: rgba(255, 255, 255, .045); letter-spacing: -.08em; pointer-events: none; z-index: -1;
+    }
+    #viewSetup > div:first-child h2, #viewKnowledge > div:first-child h2 {
+      max-width: 720px; font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.42; margin: 10px 0;
+    }
+    #viewSetup > div:first-child p, #viewKnowledge > div:first-child p { max-width: 700px; color: #dce8ef; }
+    #viewSetup > div:first-child .grid.grid-cols-2 { align-self: stretch; align-content: end; min-width: 215px; }
+    #viewSetup > div:first-child .grid.grid-cols-2 > div { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); }
+    #viewSetup > div:first-child .grid.grid-cols-2 .text-2xl { font-family: 'Prompt', sans-serif; }
+    #viewSetup > div:first-child :is(h2, p, span), #viewKnowledge > div:first-child :is(h2, p, span) { overflow-wrap: anywhere; }
+    #btnBannerGoKnowledge, #btnKnowledgePracticeSubject, #btnRetryWrong, #btnReaderPracticeTopic { background: #e6bc6b; color: var(--ink); }
+    #btnBannerGoKnowledge:hover, #btnKnowledgePracticeSubject:hover, #btnRetryWrong:hover, #btnReaderPracticeTopic:hover { background: #f1cb82; }
+
+    .mode-card, #subjectCheckboxes > label { border-color: var(--line); background: #fff; min-height: 132px; border-radius: 16px; }
+    .mode-card:hover, #subjectCheckboxes > label:hover { border-color: #9eb4c3; transform: translateY(-2px); box-shadow: var(--shadow); }
+    .mode-card:has(input:checked), #subjectCheckboxes > label:has(input:checked) { border-color: #295779; background: #f1f7fa; box-shadow: inset 0 0 0 1px #295779; }
+    .mode-card:has(input:focus-visible), #subjectCheckboxes > label:has(input:focus-visible) { outline: 3px solid #d8a94a; outline-offset: 3px; }
+    #countSelectorGroup button, #knowledgeTabGroup button { min-height: 44px; }
+    #timeSelect, #knowledgeSearchInput, #reviewSubjectFilter { min-height: 48px; border-color: #bfcdd8; font-size: 1rem; }
+    #btnStartExam { min-height: 52px; padding-inline: 28px; box-shadow: 0 8px 18px rgba(16, 42, 67, .18); }
+
+    #qStem { font-size: clamp(1.125rem, 2vw, 1.35rem); line-height: 1.75; }
+    .option-card { min-height: 64px; border-color: var(--line); border-radius: 14px; font-size: 1rem; line-height: 1.65; }
+    .option-card:not(:disabled):hover { transform: translateX(3px); box-shadow: 0 4px 16px rgba(16, 42, 67, .07); }
+    #examWorkspace button[data-jump-idx] { min-height: 44px; }
+    #examWorkspace .qfilter-btn, #reviewFilterButtons button, #knowledgeContentContainer button[data-jump-topic] { min-height: 40px; padding-inline: 10px; }
+    #btnPrevQ, #btnNextQ, #btnGridSubmit, #btnTopSubmit, #btnPauseResume { min-height: 44px; }
+    #readerModalBody { font-size: 1rem; line-height: 1.8; }
+    #readerModalBody .text-xs { font-size: .875rem; }
+
+    @media (max-width: 767px) {
+      main { padding: 18px 14px 48px; }
+      #viewSetup > div:first-child, #viewKnowledge > div:first-child { padding: 24px 20px; }
+      #viewSetup > div:first-child .grid.grid-cols-2 { width: 100%; }
+      #viewSetup > div:first-child .grid.grid-cols-2 > div { padding: 12px; min-width: 0; }
+      .mode-card, #subjectCheckboxes > label { min-height: 0; }
+      #btnStartExam { width: 100%; }
+      #viewExam .option-card { padding: 14px; }
+      #readerModalOverlay > div { max-height: 96vh; }
+    }
+    @media (max-width: 640px) {
+      header:has(#topExamControls:not(.hidden)) #topBarTitle,
+      header:has(#topExamControls:not(.hidden)) #topBarSubtitle { display: none; }
+      #topExamControls { gap: 5px; }
+      #topExamControls > button { padding-inline: 9px; }
+      #timerPill { padding-inline: 9px; }
+      #qTopicBadge { max-width: 100%; white-space: normal; }
+      #btnPrevQ, #btnNextQ { padding-inline: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -214,9 +326,9 @@
                 <i data-lucide="award" class="w-3.5 h-3.5"></i>
                 <span>แนวข้อสอบภาค ข. ปี 2569 • คลังข้อสอบ 200 ข้อ (สุ่มสอบชุดละ 100 ข้อ / 200 คะแนน)</span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">ระบบฝึกทำข้อสอบจำลองและคลังองค์ความรู้ นักวิชาการสรรพากรปฏิบัติการ</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">เตรียมสอบนักวิชาการสรรพากร<br class="hidden sm:block" />ด้วยแผนที่ชัดเจน</h2>
               <p class="text-sm sm:text-base text-navy-100 max-w-3xl">
-                บรรจุคลังข้อสอบ 200 ข้อแบบให้น้ำหนักวิชาหลัก (หมวดภาษีอากร 80 ข้อ, หมวดอื่นหมวดละ 40 ข้อ) สุ่มข้อสอบใหม่ไม่ซ้ำชุดเดิมเมื่อฝึกทำรอบถัดไป พร้อมคลังองค์ความรู้และผังอินโฟกราฟิกครบทั้ง 4 หมวด
+                เลือกโหมดและจำนวนข้อที่ต้องการ แล้วเริ่มฝึกจากคลัง 200 ข้อได้ทันที ระบบจะช่วยสุ่มข้อใหม่ก่อน พร้อมเฉลยและสรุปเนื้อหาครบทั้ง 4 หมวด
               </p>
               <div class="pt-1">
                 <button id="btnBannerGoKnowledge" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-600 text-white text-sm font-bold transition shadow-sm">
