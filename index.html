@@ -7,7 +7,7 @@
   <title>ระบบฝึกทำข้อสอบจำลองจับเวลา นักวิชาการสรรพากรปฏิบัติการ (ภาค ข. 2569)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -89,13 +89,13 @@
     }
     html { scroll-behavior: smooth; }
     body { background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.65; }
-    h1, h2, h3, h4 { font-family: 'Prompt', 'Bai Jamjuree', sans-serif; letter-spacing: -.025em; line-height: 1.42; }
+    h1, h2, h3, h4 { font-family: 'Bai Jamjuree', sans-serif; letter-spacing: -.015em; line-height: 1.42; }
     p { line-height: 1.72; }
     body .text-xs { font-size: .875rem; line-height: 1.55; }
     body .text-sm { font-size: .9375rem; line-height: 1.6; }
     body .text-base { font-size: 1rem; }
     body .text-lg { font-size: 1.2rem; }
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font-family: 'Bai Jamjuree', sans-serif; }
     button, a, label { -webkit-tap-highlight-color: transparent; }
     button:not(:disabled), select, input[type="radio"], input[type="checkbox"] { cursor: pointer; }
     :where(button, a, input, select):focus-visible {
@@ -134,7 +134,7 @@
       isolation: isolate;
     }
     #viewSetup > div:first-child::before, #viewKnowledge > div:first-child::before {
-      content: '2569'; position: absolute; right: 12px; bottom: -66px; font: 700 clamp(100px, 15vw, 210px)/1 'Prompt', sans-serif;
+      content: '2569'; position: absolute; right: 12px; bottom: -66px; font: 700 clamp(100px, 15vw, 210px)/1 'Bai Jamjuree', sans-serif;
       color: rgba(255, 255, 255, .045); letter-spacing: -.08em; pointer-events: none; z-index: -1;
     }
     #viewSetup > div:first-child h2, #viewKnowledge > div:first-child h2 {
@@ -143,7 +143,7 @@
     #viewSetup > div:first-child p, #viewKnowledge > div:first-child p { max-width: 700px; color: #dce8ef; }
     #viewSetup > div:first-child .grid.grid-cols-2 { align-self: stretch; align-content: end; min-width: 215px; }
     #viewSetup > div:first-child .grid.grid-cols-2 > div { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); }
-    #viewSetup > div:first-child .grid.grid-cols-2 .text-2xl { font-family: 'Prompt', sans-serif; }
+    #viewSetup > div:first-child .grid.grid-cols-2 .text-2xl { font-family: 'Bai Jamjuree', sans-serif; }
     #viewSetup > div:first-child :is(h2, p, span), #viewKnowledge > div:first-child :is(h2, p, span) { overflow-wrap: anywhere; }
     #btnBannerGoKnowledge, #btnKnowledgePracticeSubject, #btnRetryWrong, #btnReaderPracticeTopic { background: #e6bc6b; color: var(--ink); }
     #btnBannerGoKnowledge:hover, #btnKnowledgePracticeSubject:hover, #btnRetryWrong:hover, #btnReaderPracticeTopic:hover { background: #f1cb82; }
@@ -175,6 +175,10 @@
       #viewExam .option-card { padding: 14px; }
       #readerModalOverlay > div { max-height: 96vh; }
     }
+    @media (min-width: 768px) and (max-width: 1279px) {
+      #viewSetup > div:first-child > .relative { flex-direction: column; align-items: flex-start; }
+      #viewSetup > div:first-child .grid.grid-cols-2 { width: min(100%, 420px); }
+    }
     @media (max-width: 640px) {
       header:has(#topExamControls:not(.hidden)) #topBarTitle,
       header:has(#topExamControls:not(.hidden)) #topBarSubtitle { display: none; }
@@ -183,6 +187,12 @@
       #timerPill { padding-inline: 9px; }
       #qTopicBadge { max-width: 100%; white-space: normal; }
       #btnPrevQ, #btnNextQ { padding-inline: 12px; }
+    }
+    @media (max-width: 360px) {
+      header:has(#topExamControls:not(.hidden)) { flex-wrap: wrap; row-gap: 8px; }
+      header:has(#topExamControls:not(.hidden)) #topBarTitle { display: block; font-size: 1rem; }
+      #topExamControls:not(.hidden) { width: 100%; justify-content: space-between; }
+      #timerPill { flex: 1; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
